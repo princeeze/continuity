@@ -27,4 +27,4 @@ Do not wait for a manual command to record durable context:
 
 Update the active task file, patch `<state-dir>/STATUS.md` if changed, and rewrite `<state-dir>/handoff/SESSION.md` (≤ 2,000 chars).
 
-Chat is a status board. The project record is the `<state-dir>/` tree.
+All durable project state lives in `<state-dir>/`. Never leave decisions, constraints, or handoff context solely in chat history.

@@ -1,6 +1,9 @@
-# Protocol
+# Continuity Protocol
 
-This file defines how any agent operates this repository across sessions and harnesses. **Chat is a status board; the repository tree is the record.**
+<!-- continuity-protocol-version: 0.3.0 -->
+Protocol version: `0.3.0`
+
+This file defines how any AI coding agent reads, updates, and hands off project state across sessions and tools. Durable project context must be written to this directory rather than left solely in chat history.
 
 ## Core Principle: Bounded Hot State, Deep Cold State
 

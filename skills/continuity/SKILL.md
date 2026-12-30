@@ -9,14 +9,14 @@ description: >-
   the project OS protocol, or when the user asks to set up persistent inspectable
   project memory across harnesses.
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
 ---
 
-# continuity
+# continuity (`v0.3.0`)
 
-File-based operating system for multi-session AI work. **Chat is a status board; the repository tree is the record.**
+Persistent, git-tracked project state and session handoff across AI coding agents.
 
-Everything lives in plain, inspectable Markdown files inside the target repository so any harness (Antigravity, Claude Code, Codex, OpenCode, Cursor, T3 Code, Hermes, or others) resumes from the exact same state with zero vendor lock-in.
+All state lives in plain, bounded Markdown files inside the target repository so any agent (Claude Code, Codex, Cursor, OpenCode, Antigravity, T3 Code, Hermes) resumes from the exact same decisions, constraints, and active work without vendor lock-in.
 
 ## Modes
 
@@ -92,10 +92,11 @@ Follow the full rules in [references/protocol.md](references/protocol.md). Core 
 
 ## Mode 3: Sync / Upgrade
 
-When asked to upgrade an existing repo's `continuity`:
-1. Diff `<state-dir>/PROTOCOL.md` against [references/protocol.md](references/protocol.md).
-2. Update `<state-dir>/PROTOCOL.md` and add any missing directories/templates.
-3. Never overwrite `STATUS.md`, `SESSION.md`, `lessons.md`, `decisions/`, `work/`, `blockers/`, or `evidence/`.
+When asked to check or upgrade an existing repo's `continuity` version:
+1. Read the `Protocol version` header at the top of `<state-dir>/PROTOCOL.md` (if missing, treat the repo as `0.2.0`) and compare it against this skill's `metadata.version` (`0.3.0`).
+2. Report both versions to the user (e.g., `Upgrading continuity protocol in project/PROTOCOL.md from 0.2.0 to 0.3.0`). If already at `0.3.0`, confirm it is up to date unless a forced refresh was requested.
+3. Diff `<state-dir>/PROTOCOL.md` against [references/protocol.md](references/protocol.md), update `<state-dir>/PROTOCOL.md`, and add any missing directories or starter templates.
+4. Never overwrite live project state: `STATUS.md`, `handoff/SESSION.md`, `lessons.md`, `decisions/`, `work/`, `blockers/`, or `evidence/`.
 
 ---
 
