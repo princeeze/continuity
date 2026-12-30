@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>continuity — Cross-Harness Memory &amp; Operating System for AI Agents</title>
+  <meta name="description" content="Chat is a status board. The repository tree is the record. A harness-agnostic, file-based operating system for multi-session AI coding work." />
+  <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+  <style>
+    :root {
+      --bg: #05070d;
+      --surface: rgba(255, 255, 255, 0.045);
+      --surface-hover: rgba(255, 255, 255, 0.075);
+      --border: rgba(255, 255, 255, 0.13);
+      --border-strong: rgba(255, 255, 255, 0.24);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --cyan: #38bdf8;
+      --indigo: #818cf8;
+      --violet: #c084fc;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Ambient Liquid Glass refractive mesh */
+    .ambient {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .orb {
+      position: absolute;
+      border-radius: 999px;
+      filter: blur(110px);
+      opacity: 0.34;
+    }
+    .orb-1 { width: 520px; height: 520px; background: #38bdf8; top: -160px; left: -120px; }
+    .orb-2 { width: 480px; height: 480px; background: #818cf8; top: 12%; right: -140px; }
+    .orb-3 { width: 420px; height: 420px; background: #c084fc; bottom: -140px; left: 32%; opacity: 0.22; }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 28px 24px 96px;
+    }
+
+    /* Glass surface primitive */
+    .glass {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.025));
+      backdrop-filter: blur(26px) saturate(180%);
+      -webkit-backdrop-filter: blur(26px) saturate(180%);
+      border: 1px solid var(--border);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.22),
+        0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 18px;
+      border-radius: 999px;
+      margin-bottom: 64px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    .brand img { width: 28px; height: 28px; border-radius: 7px; }
+    .nav-links { display: flex; gap: 20px; align-items: center; font-size: 0.9rem; }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    .hero {
+      text-align: center;
+      max-width: 760px;
+      margin: 0 auto 72px;
+    }
+    .hero-logo {
+      width: 108px;
+      height: 108px;
+      margin: 0 auto 28px;
+      display: block;
+      filter: drop-shadow(0 20px 40px rgba(56, 189, 248, 0.22));
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      color: #bae6fd;
+      margin-bottom: 20px;
+    }
+    .pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--cyan);
+      box-shadow: 0 0 12px var(--cyan);
+    }
+
+    h1 {
+      font-size: clamp(2.4rem, 5.5vw, 3.8rem);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1.08;
+      margin-bottom: 20px;
+      background: linear-gradient(180deg, #ffffff 15%, #cbd5e1 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .lead {
+      font-size: 1.15rem;
+      color: var(--muted);
+      max-width: 620px;
+      margin: 0 auto 32px;
+    }
+
+    .install-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 14px 12px 20px;
+      border-radius: 16px;
+      max-width: 100%;
+      margin-bottom: 20px;
+    }
+    .install-box code {
+      font-family: "SF Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.92rem;
+      color: #e0f2fe;
+      white-space: nowrap;
+      overflow-x: auto;
+    }
+    .copy-btn {
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 10px;
+      padding: 7px 13px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .copy-btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+      border-color: var(--border-strong);
+    }
+
+    .harnesses {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .chip {
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 56px;
+    }
+    @media (max-width: 800px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+    .card {
+      padding: 24px;
+      border-radius: 22px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+    }
+    .card-kicker {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--cyan);
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+    .card h2 {
+      font-size: 1.15rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+    .card p {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .section-title {
+      font-size: 1.5rem;
+      font-weight: 650;
+      letter-spacing: -0.03em;
+      margin-bottom: 16px;
+    }
+
+    .tree-panel {
+      border-radius: 22px;
+      padding: 24px 28px;
+      margin-bottom: 56px;
+    }
+    pre {
+      font-family: "SF Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.86rem;
+      line-height: 1.7;
+      color: #cbd5e1;
+      overflow-x: auto;
+    }
+    .hl { color: #7dd3fc; }
+    .dim { color: #64748b; }
+
+    .rules {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 64px;
+    }
+    @media (max-width: 720px) {
+      .rules { grid-template-columns: 1fr; }
+    }
+    .rule {
+      padding: 20px 22px;
+      border-radius: 18px;
+    }
+    .rule strong {
+      display: block;
+      font-size: 0.98rem;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+    .rule span {
+      font-size: 0.89rem;
+      color: var(--muted);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    footer a { color: #bae6fd; text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="ambient" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <div class="wrap">
+    <nav class="glass">
+      <a class="brand" href="/">
+        <img src="/logo.svg" alt="continuity logo" />
+        <span>continuity</span>
+      </a>
+      <div class="nav-links">
+        <a href="#architecture">Architecture</a>
+        <a href="#guardrails">Guardrails</a>
+        <a href="https://github.com/princeeze/continuity" target="_blank" rel="noreferrer">GitHub ↗</a>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <img class="hero-logo" src="/logo.svg" alt="continuity Apple Liquid Glass logo" />
+      <div class="pill glass">
+        <span class="pill-dot"></span>
+        <span>Open Agent Skill · Zero Dependencies</span>
+      </div>
+      <h1>Chat is a status board.<br />The repo tree is the record.</h1>
+      <p class="lead">
+        Switch between Antigravity, Claude Code, Codex, OpenCode, Cursor, T3 Code, and Hermes without losing a single decision, invariant, or preference.
+      </p>
+
+      <div class="install-box glass">
+        <code id="cmd">pnpm dlx skills add princeeze/continuity -g</code>
+        <button class="copy-btn" id="copyBtn" type="button">Copy</button>
+      </div>
+
+      <div class="harnesses">
+        <span class="chip">Antigravity</span>
+        <span class="chip">Claude Code</span>
+        <span class="chip">Codex</span>
+        <span class="chip">OpenCode</span>
+        <span class="chip">Cursor</span>
+        <span class="chip">T3 Code</span>
+        <span class="chip">Hermes</span>
+      </div>
+    </header>
+
+    <section class="grid" id="architecture">
+      <article class="card glass">
+        <div class="card-kicker">Hot State · Bounded</div>
+        <h2>Instant Session Boot</h2>
+        <p>Every harness reads <code>STATUS.md</code>, <code>SESSION.md</code>, and <code>lessons.md</code> under strict character budgets—zero context bloat, zero repeated explanations.</p>
+      </article>
+      <article class="card glass">
+        <div class="card-kicker">Cold State · On-Demand</div>
+        <h2>Inspectable Decisions</h2>
+        <p>Architectural trade-offs, rejected alternatives, nested task trees, human blockers, and verification evidence live in plain Markdown inside your repo.</p>
+      </article>
+      <article class="card glass">
+        <div class="card-kicker">Standalone · Portable</div>
+        <h2>Zero Vendor Lock-In</h2>
+        <p>Bootstrapping copies <code>PROTOCOL.md</code> directly into your repository. Open it on any machine or any agent and resume immediately.</p>
+      </article>
+    </section>
+
+    <section class="tree-panel glass">
+      <h2 class="section-title">What lives inside your repository</h2>
+      <pre><span class="hl">AGENTS.md</span>                   <span class="dim"># Universal boot, auto-capture, and stop protocol</span>
+<span class="hl">CLAUDE.md</span>                   <span class="dim"># 1-line "@AGENTS.md" pointer for Claude Code</span>
+<span class="hl">project/</span>
+├── <span class="hl">STATUS.md</span>               <span class="dim"># Hot dashboard (&le; 2,000 chars): active task &amp; Held fixed invariants</span>
+├── <span class="hl">PROTOCOL.md</span>             <span class="dim"># Standalone operating protocol</span>
+├── <span class="hl">handoff/SESSION.md</span>      <span class="dim"># Rolling baton pass (&le; 2,000 chars), rewritten before stopping</span>
+├── <span class="hl">lessons.md</span>              <span class="dim"># User corrections &amp; preferences (&le; 3,000 chars)</span>
+├── <span class="hl">decisions/</span>              <span class="dim"># Why X was chosen over Y + revisit conditions</span>
+├── <span class="hl">work/</span>                   <span class="dim"># Nested parent/child tasks with file-verified DoD</span>
+├── <span class="hl">blockers/</span>               <span class="dim"># Explicit human-gate files</span>
+└── <span class="hl">evidence/</span>               <span class="dim"># Validation logs, benchmarks, proof artifacts</span></pre>
+    </section>
+
+    <section id="guardrails">
+      <h2 class="section-title">Built-in guardrails against memory rot</h2>
+      <div class="rules">
+        <div class="rule glass">
+          <strong>Hard character budgets</strong>
+          <span>Hot files enforce explicit caps. When full, agents condense or archive stale entries in the same edit instead of bloating context.</span>
+        </div>
+        <div class="rule glass">
+          <strong>Surgical patching</strong>
+          <span>Update only the changed clause in <code>STATUS.md</code> and <code>lessons.md</code>—never rewrite whole memory files from scratch.</span>
+        </div>
+        <div class="rule glass">
+          <strong>Non-destructive decisions</strong>
+          <span>Decisions are marked <code>Superseded</code> with a link rather than silently deleted; <code>Held fixed</code> invariants stay locked until explicitly revisited.</span>
+        </div>
+        <div class="rule glass">
+          <strong>Always-On vs. Skill vs. Skip</strong>
+          <span>Facts live in memory, reusable multi-step procedures live in Skills, and code-discoverable details or secrets are never stored.</span>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      Built by <a href="https://peze.me" target="_blank" rel="noreferrer">Prince Eze</a> ·
+      <a href="https://github.com/princeeze/continuity" target="_blank" rel="noreferrer">princeeze/continuity</a> ·
+      MIT License
+    </footer>
+  </div>
+
+  <script>
+    const btn = document.getElementById("copyBtn");
+    const cmd = document.getElementById("cmd").textContent;
+    btn.addEventListener("click", async () => {
+      await navigator.clipboard.writeText(cmd);
+      btn.textContent = "Copied";
+      setTimeout(() => { btn.textContent = "Copy"; }, 1800);
+    });
+  </script>
+</body>
+</html>
