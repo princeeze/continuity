@@ -8,6 +8,7 @@ description: >-
   repository's agent workflow, resuming multi-session work, migrating or syncing
   the project OS protocol, or when the user asks to set up persistent inspectable
   project memory across harnesses.
+license: LicenseRef-MITNC-1.0
 metadata:
   version: "0.3.0"
 ---

@@ -6,7 +6,7 @@
   <p>
     <a href="./CHANGELOG.md"><img src="https://img.shields.io/github/package-json/v/princeeze/continuity?label=skill%20version" alt="Skill Version" /></a>
     <a href="https://github.com/princeeze/continuity/actions/workflows/validate.yml"><img src="https://img.shields.io/github/actions/workflow/status/princeeze/continuity/validate.yml?branch=main&label=validate" alt="Validate" /></a>
-    <a href="./LICENSE"><img src="https://img.shields.io/github/license/princeeze/continuity" alt="License" /></a>
+    <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MITNC--1.0-red" alt="License: MITNC-1.0" /></a>
     <a href="https://github.com/princeeze/continuity/commits/main"><img src="https://img.shields.io/github/last-commit/princeeze/continuity" alt="Last Commit" /></a>
   </p>
 
@@ -177,4 +177,4 @@ pnpm version -r && pnpm run version
 
 ## License
 
-[MIT](./LICENSE) © [Prince Eze](https://peze.me)
+[MIT + No Claude (`MITNC-1.0`)](./LICENSE) © [Prince Eze](https://peze.me)

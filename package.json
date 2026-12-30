@@ -3,7 +3,7 @@
   "version": "0.3.0",
   "private": true,
   "description": "Persistent, git-tracked project memory and session handoff across AI coding agents.",
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "homepage": "https://continuity.peze.me",
   "repository": {
     "type": "git",
