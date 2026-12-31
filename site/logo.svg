@@ -1,193 +1,134 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" fill="none">
   <defs>
-    <path id="tile" d="M488.00 256.00 L487.88 322.07 L487.53 344.14 L486.95 360.28 L486.13 373.42 L485.08 384.67 L483.78 394.57 L482.25 403.44 L480.47 411.48 L478.45 418.83 L476.17 425.59 L473.63 431.83 L470.83 437.61 L467.75 442.96 L464.40 447.93 L460.75 452.53 L456.80 456.80 L452.53 460.75 L447.93 464.40 L442.96 467.75 L437.61 470.83 L431.83 473.63 L425.59 476.17 L418.83 478.45 L411.48 480.47 L403.44 482.25 L394.57 483.78 L384.67 485.08 L373.42 486.13 L360.28 486.95 L344.14 487.53 L322.07 487.88 L256.00 488.00 L189.93 487.88 L167.86 487.53 L151.72 486.95 L138.58 486.13 L127.33 485.08 L117.43 483.78 L108.56 482.25 L100.52 480.47 L93.17 478.45 L86.41 476.17 L80.17 473.63 L74.39 470.83 L69.04 467.75 L64.07 464.40 L59.47 460.75 L55.20 456.80 L51.25 452.53 L47.60 447.93 L44.25 442.96 L41.17 437.61 L38.37 431.83 L35.83 425.59 L33.55 418.83 L31.53 411.48 L29.75 403.44 L28.22 394.57 L26.92 384.67 L25.87 373.42 L25.05 360.28 L24.47 344.14 L24.12 322.07 L24.00 256.00 L24.12 189.93 L24.47 167.86 L25.05 151.72 L25.87 138.58 L26.92 127.33 L28.22 117.43 L29.75 108.56 L31.53 100.52 L33.55 93.17 L35.83 86.41 L38.37 80.17 L41.17 74.39 L44.25 69.04 L47.60 64.07 L51.25 59.47 L55.20 55.20 L59.47 51.25 L64.07 47.60 L69.04 44.25 L74.39 41.17 L80.17 38.37 L86.41 35.83 L93.17 33.55 L100.52 31.53 L108.56 29.75 L117.43 28.22 L127.33 26.92 L138.58 25.87 L151.72 25.05 L167.86 24.47 L189.93 24.12 L256.00 24.00 L322.07 24.12 L344.14 24.47 L360.28 25.05 L373.42 25.87 L384.67 26.92 L394.57 28.22 L403.44 29.75 L411.48 31.53 L418.83 33.55 L425.59 35.83 L431.83 38.37 L437.61 41.17 L442.96 44.25 L447.93 47.60 L452.53 51.25 L456.80 55.20 L460.75 59.47 L464.40 64.07 L467.75 69.04 L470.83 74.39 L473.63 80.17 L476.17 86.41 L478.45 93.17 L480.47 100.52 L482.25 108.56 L483.78 117.43 L485.08 127.33 L486.13 138.58 L486.95 151.72 L487.53 167.86 L487.88 189.93 Z"/>
-    <path id="pane" d="M188.00 94.00 L187.91 121.21 L187.63 131.25 L187.17 138.72 L186.53 144.85 L185.70 150.12 L184.68 154.74 L183.46 158.88 L182.05 162.60 L180.44 165.96 L178.61 169.02 L176.57 171.79 L174.30 174.30 L171.79 176.57 L169.02 178.61 L165.96 180.44 L162.60 182.05 L158.88 183.46 L154.74 184.68 L150.12 185.70 L144.85 186.53 L138.72 187.17 L131.25 187.63 L121.21 187.91 L94.00 188.00 L66.79 187.91 L56.75 187.63 L49.28 187.17 L43.15 186.53 L37.88 185.70 L33.26 184.68 L29.12 183.46 L25.40 182.05 L22.04 180.44 L18.98 178.61 L16.21 176.57 L13.70 174.30 L11.43 171.79 L9.39 169.02 L7.56 165.96 L5.95 162.60 L4.54 158.88 L3.32 154.74 L2.30 150.12 L1.47 144.85 L0.83 138.72 L0.37 131.25 L0.09 121.21 L0.00 94.00 L0.09 66.79 L0.37 56.75 L0.83 49.28 L1.47 43.15 L2.30 37.88 L3.32 33.26 L4.54 29.12 L5.95 25.40 L7.56 22.04 L9.39 18.98 L11.43 16.21 L13.70 13.70 L16.21 11.43 L18.98 9.39 L22.04 7.56 L25.40 5.95 L29.12 4.54 L33.26 3.32 L37.88 2.30 L43.15 1.47 L49.28 0.83 L56.75 0.37 L66.79 0.09 L94.00 0.00 L121.21 0.09 L131.25 0.37 L138.72 0.83 L144.85 1.47 L150.12 2.30 L154.74 3.32 L158.88 4.54 L162.60 5.95 L165.96 7.56 L169.02 9.39 L171.79 11.43 L174.30 13.70 L176.57 16.21 L178.61 18.98 L180.44 22.04 L182.05 25.40 L183.46 29.12 L184.68 33.26 L185.70 37.88 L186.53 43.15 L187.17 49.28 L187.63 56.75 L187.91 66.79 Z"/>
-    <path id="paneInner" d="M185.20 94.00 L185.11 120.40 L184.84 130.14 L184.40 137.39 L183.77 143.34 L182.97 148.44 L181.98 152.94 L180.80 156.94 L179.43 160.55 L177.86 163.82 L176.09 166.78 L174.11 169.47 L171.91 171.91 L169.47 174.11 L166.78 176.09 L163.82 177.86 L160.55 179.43 L156.94 180.80 L152.94 181.98 L148.44 182.97 L143.34 183.77 L137.39 184.40 L130.14 184.84 L120.40 185.11 L94.00 185.20 L67.60 185.11 L57.86 184.84 L50.61 184.40 L44.66 183.77 L39.56 182.97 L35.06 181.98 L31.06 180.80 L27.45 179.43 L24.18 177.86 L21.22 176.09 L18.53 174.11 L16.09 171.91 L13.89 169.47 L11.91 166.78 L10.14 163.82 L8.57 160.55 L7.20 156.94 L6.02 152.94 L5.03 148.44 L4.23 143.34 L3.60 137.39 L3.16 130.14 L2.89 120.40 L2.80 94.00 L2.89 67.60 L3.16 57.86 L3.60 50.61 L4.23 44.66 L5.03 39.56 L6.02 35.06 L7.20 31.06 L8.57 27.45 L10.14 24.18 L11.91 21.22 L13.89 18.53 L16.09 16.09 L18.53 13.89 L21.22 11.91 L24.18 10.14 L27.45 8.57 L31.06 7.20 L35.06 6.02 L39.56 5.03 L44.66 4.23 L50.61 3.60 L57.86 3.16 L67.60 2.89 L94.00 2.80 L120.40 2.89 L130.14 3.16 L137.39 3.60 L143.34 4.23 L148.44 5.03 L152.94 6.02 L156.94 7.20 L160.55 8.57 L163.82 10.14 L166.78 11.91 L169.47 13.89 L171.91 16.09 L174.11 18.53 L176.09 21.22 L177.86 24.18 L179.43 27.45 L180.80 31.06 L181.98 35.06 L182.97 39.56 L183.77 44.66 L184.40 50.61 L184.84 57.86 L185.11 67.60 Z"/>
+    <!-- Full circular Liquid Glass lens matching 999vw pill/circle UI curvature -->
+    <circle id="orb" cx="256" cy="256" r="228"/>
+    <circle id="orbInner" cx="256" cy="256" r="223"/>
 
-    <clipPath id="tileClip"><use href="#tile"/></clipPath>
-    <clipPath id="midClip"><use href="#pane" transform="translate(162 162)"/></clipPath>
-    <clipPath id="frontClip"><use href="#pane" transform="translate(218 218)"/></clipPath>
+    <!-- Three overlapping pill-shaped Liquid Glass layers inside the lens -->
+    <rect id="pillLayer" x="0" y="0" width="212" height="96" rx="48"/>
 
-    <!-- Masks that hide unrefracted regions behind foreground glass lenses (true Snell refraction) -->
-    <mask id="outsideMidAndFront">
-      <rect width="512" height="512" fill="#FFFFFF"/>
-      <use href="#pane" transform="translate(162 162)" fill="#000000"/>
-      <use href="#pane" transform="translate(218 218)" fill="#000000"/>
-    </mask>
-    <mask id="outsideFront">
-      <rect width="512" height="512" fill="#FFFFFF"/>
-      <use href="#pane" transform="translate(218 218)" fill="#000000"/>
-    </mask>
+    <clipPath id="orbClip"><use href="#orb"/></clipPath>
+    <clipPath id="midPillClip"><use href="#pillLayer" transform="translate(150 208)"/></clipPath>
+    <clipPath id="frontPillClip"><use href="#pillLayer" transform="translate(192 276)"/></clipPath>
 
-    <!-- Deep anodized obsidian-titanium ground -->
-    <linearGradient id="bgGrad" x1="120" y1="24" x2="392" y2="488" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#17191E"/>
-      <stop offset="48%" stop-color="#0C0E12"/>
-      <stop offset="100%" stop-color="#050608"/>
+    <!-- Optical crystal body gradient (translucent glass, crisp on both light & dark modes) -->
+    <linearGradient id="orbGlass" x1="64" y1="48" x2="448" y2="464" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#272930"/>
+      <stop offset="46%" stop-color="#111216"/>
+      <stop offset="100%" stop-color="#050507"/>
     </linearGradient>
 
-    <radialGradient id="topStudio" cx="32%" cy="6%" r="76%">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.12"/>
-      <stop offset="45%" stop-color="#DCE6F2" stop-opacity="0.03"/>
-      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
-    </radialGradient>
-
-    <!-- Transmitted floor caustic beneath the glass stack -->
-    <radialGradient id="causticFloor" cx="63%" cy="65%" r="40%">
-      <stop offset="0%" stop-color="#F0F6FD" stop-opacity="0.22"/>
-      <stop offset="50%" stop-color="#B0C4DA" stop-opacity="0.06"/>
-      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
-    </radialGradient>
-
-    <linearGradient id="tileRim" x1="96" y1="24" x2="416" y2="488" gradientUnits="userSpaceOnUse">
+    <!-- Angled moving-sheen style studio reflection (-45deg) -->
+    <linearGradient id="orbSheen" x1="48" y1="36" x2="464" y2="476" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.34"/>
-      <stop offset="28%" stop-color="#FFFFFF" stop-opacity="0.09"/>
-      <stop offset="72%" stop-color="#FFFFFF" stop-opacity="0.03"/>
+      <stop offset="26%" stop-color="#FFFFFF" stop-opacity="0.09"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="76%" stop-color="#FFFFFF" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.22"/>
+    </linearGradient>
+
+    <!-- Top dome caustic specular -->
+    <radialGradient id="domeSpecular" cx="32%" cy="18%" r="58%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.32"/>
+      <stop offset="45%" stop-color="#FFFFFF" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Bottom-right transmitted caustic glow -->
+    <radialGradient id="bottomCaustic" cx="68%" cy="80%" r="48%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.28"/>
+      <stop offset="50%" stop-color="#E4E4E7" stop-opacity="0.07"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Conic-style opposite specular outer glass rim -->
+    <linearGradient id="orbRim" x1="56" y1="44" x2="456" y2="468" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.96"/>
+      <stop offset="20%" stop-color="#FFFFFF" stop-opacity="0.24"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.06"/>
+      <stop offset="80%" stop-color="#FFFFFF" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.78"/>
+    </linearGradient>
+
+    <!-- Pill 1 (Back / Top-Left) -->
+    <linearGradient id="pill1Fill" x1="108" y1="140" x2="320" y2="236" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.22"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.07"/>
       <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.16"/>
     </linearGradient>
-
-    <!-- PANE 1 (Back: 106,106) -->
-    <linearGradient id="p1Fill" x1="106" y1="106" x2="294" y2="294" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.18"/>
-      <stop offset="48%" stop-color="#E3ECF7" stop-opacity="0.06"/>
-      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.10"/>
-    </linearGradient>
-    <linearGradient id="p1Rim" x1="106" y1="106" x2="294" y2="294" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.72"/>
-      <stop offset="26%" stop-color="#FFFFFF" stop-opacity="0.18"/>
-      <stop offset="70%" stop-color="#BFD0E2" stop-opacity="0.07"/>
-      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.28"/>
+    <linearGradient id="pill1Rim" x1="108" y1="140" x2="320" y2="236" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.78"/>
+      <stop offset="35%" stop-color="#FFFFFF" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.42"/>
     </linearGradient>
 
-    <!-- PANE 2 (Middle: 162,162) -->
-    <linearGradient id="p2Fill" x1="162" y1="162" x2="350" y2="350" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.24"/>
-      <stop offset="42%" stop-color="#EAF2FB" stop-opacity="0.09"/>
-      <stop offset="78%" stop-color="#CFDDEC" stop-opacity="0.06"/>
-      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.17"/>
+    <!-- Pill 2 (Middle / Center) -->
+    <linearGradient id="pill2Fill" x1="150" y1="208" x2="362" y2="304" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.34"/>
+      <stop offset="48%" stop-color="#FFFFFF" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.26"/>
     </linearGradient>
-    <radialGradient id="p2Dome" cx="22%" cy="18%" r="60%">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.24"/>
-      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.04"/>
-      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="p2Rim" x1="162" y1="162" x2="350" y2="350" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.86"/>
-      <stop offset="25%" stop-color="#FFFFFF" stop-opacity="0.22"/>
-      <stop offset="70%" stop-color="#C9DAEC" stop-opacity="0.10"/>
-      <stop offset="100%" stop-color="#FFFDF9" stop-opacity="0.46"/>
+    <linearGradient id="pill2Rim" x1="150" y1="208" x2="362" y2="304" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.94"/>
+      <stop offset="32%" stop-color="#FFFFFF" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.62"/>
     </linearGradient>
 
-    <!-- PANE 3 (Front: 218,218) -->
-    <linearGradient id="p3Fill" x1="218" y1="218" x2="406" y2="406" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.31"/>
-      <stop offset="36%" stop-color="#F2F7FD" stop-opacity="0.12"/>
-      <stop offset="74%" stop-color="#D6E4F3" stop-opacity="0.08"/>
-      <stop offset="100%" stop-color="#FFFDF8" stop-opacity="0.25"/>
+    <!-- Pill 3 (Front / Bottom-Right) -->
+    <linearGradient id="pill3Fill" x1="192" y1="276" x2="404" y2="372" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.46"/>
+      <stop offset="45%" stop-color="#FFFFFF" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.36"/>
     </linearGradient>
-    <radialGradient id="p3Dome" cx="20%" cy="16%" r="62%">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.38"/>
-      <stop offset="46%" stop-color="#FFFFFF" stop-opacity="0.07"/>
-      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="p3Caustic" cx="86%" cy="86%" r="52%">
-      <stop offset="0%" stop-color="#FFFDF7" stop-opacity="0.34"/>
-      <stop offset="44%" stop-color="#D8E8F8" stop-opacity="0.09"/>
-      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="p3Rim" x1="218" y1="218" x2="406" y2="406" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.98"/>
-      <stop offset="24%" stop-color="#FFFFFF" stop-opacity="0.30"/>
-      <stop offset="66%" stop-color="#D2E3F5" stop-opacity="0.13"/>
-      <stop offset="100%" stop-color="#FFFDF7" stop-opacity="0.72"/>
-    </linearGradient>
-    <linearGradient id="p3InnerBevel" x1="218" y1="218" x2="406" y2="406" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#000000" stop-opacity="0.26"/>
-      <stop offset="50%" stop-color="#000000" stop-opacity="0.12"/>
-      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.18"/>
+    <linearGradient id="pill3Rim" x1="192" y1="276" x2="404" y2="372" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1"/>
+      <stop offset="28%" stop-color="#FFFFFF" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.88"/>
     </linearGradient>
 
-    <!-- Crystalline triple-overlap core (persistent record across sessions) -->
-    <linearGradient id="coreCrystal" x1="218" y1="218" x2="302" y2="302" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.54"/>
-      <stop offset="52%" stop-color="#ECF4FD" stop-opacity="0.26"/>
-      <stop offset="100%" stop-color="#FFFDF8" stop-opacity="0.36"/>
-    </linearGradient>
-
-    <filter id="glassShadow" x="-30%" y="-30%" width="160%" height="160%">
-      <feDropShadow dx="-4" dy="14" stdDeviation="15" flood-color="#000000" flood-opacity="0.58"/>
+    <filter id="pillShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#000000" flood-opacity="0.58"/>
     </filter>
-    <filter id="frostedRefract" x="-15%" y="-15%" width="130%" height="130%">
-      <feGaussianBlur stdDeviation="1.8"/>
-    </filter>
-    <filter id="deepRefract" x="-20%" y="-20%" width="140%" height="140%">
-      <feGaussianBlur stdDeviation="2.8"/>
-    </filter>
-    <filter id="causticBlur" x="-30%" y="-30%" width="160%" height="160%">
-      <feGaussianBlur stdDeviation="22"/>
+    <filter id="refract" x="-15%" y="-15%" width="130%" height="130%">
+      <feGaussianBlur stdDeviation="2.2"/>
     </filter>
   </defs>
 
-  <g clip-path="url(#tileClip)">
-    <!-- Anodized obsidian icon surface -->
-    <rect x="24" y="24" width="464" height="464" fill="url(#bgGrad)"/>
-    <rect x="24" y="24" width="464" height="464" fill="url(#topStudio)"/>
-    <ellipse cx="312" cy="322" rx="146" ry="118" fill="url(#causticFloor)" filter="url(#causticBlur)"/>
+  <!-- Outer subtle dark halo ring so the glass orb pops crisply on pure #ffffff Light Mode too -->
+  <circle cx="256" cy="256" r="229.5" stroke="#000000" stroke-opacity="0.22" stroke-width="2"/>
 
-    <!-- PANE 1 (visible directly outside Pane 2 & Pane 3) -->
-    <g mask="url(#outsideMidAndFront)">
-      <g filter="url(#glassShadow)">
-        <use href="#pane" transform="translate(106 106)" fill="url(#p1Fill)"/>
-        <use href="#paneInner" transform="translate(106 106)" stroke="#000000" stroke-opacity="0.22" stroke-width="2"/>
-        <use href="#pane" transform="translate(106 106)" stroke="url(#p1Rim)" stroke-width="1.75"/>
-      </g>
+  <g clip-path="url(#orbClip)">
+    <rect x="24" y="24" width="464" height="464" fill="url(#orbGlass)"/>
+    <rect x="24" y="24" width="464" height="464" fill="url(#orbSheen)"/>
+    <rect x="24" y="24" width="464" height="464" fill="url(#domeSpecular)"/>
+    <rect x="24" y="24" width="464" height="464" fill="url(#bottomCaustic)"/>
+
+    <!-- Pill 1 (Back) -->
+    <g filter="url(#pillShadow)">
+      <use href="#pillLayer" transform="translate(108 140)" fill="url(#pill1Fill)"/>
+      <use href="#pillLayer" transform="translate(108 140)" stroke="url(#pill1Rim)" stroke-width="2.2"/>
     </g>
 
-    <!-- PANE 2 (visible outside Pane 3, optically refracting Pane 1 inside it) -->
-    <g mask="url(#outsideFront)">
-      <g filter="url(#glassShadow)">
-        <use href="#pane" transform="translate(162 162)" fill="url(#p2Fill)"/>
-        <use href="#pane" transform="translate(162 162)" fill="url(#p2Dome)"/>
-
-        <!-- Snell refraction of Pane 1 displaced (+6, +6) inside Pane 2 -->
-        <g clip-path="url(#midClip)" filter="url(#frostedRefract)">
-          <use href="#pane" transform="translate(112 112)" fill="#FFFFFF" fill-opacity="0.14"/>
-          <use href="#pane" transform="translate(112 112)" stroke="#E4F0FC" stroke-opacity="0.48" stroke-width="2"/>
-        </g>
-
-        <use href="#paneInner" transform="translate(162 162)" stroke="#000000" stroke-opacity="0.22" stroke-width="2.2"/>
-        <use href="#pane" transform="translate(162 162)" stroke="url(#p2Rim)" stroke-width="1.95"/>
+    <!-- Pill 2 (Middle, refracting Pill 1) -->
+    <g filter="url(#pillShadow)">
+      <use href="#pillLayer" transform="translate(150 208)" fill="url(#pill2Fill)"/>
+      <g clip-path="url(#midPillClip)" filter="url(#refract)">
+        <use href="#pillLayer" transform="translate(113 145)" fill="#FFFFFF" fill-opacity="0.20" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="2.2"/>
       </g>
+      <use href="#pillLayer" transform="translate(150 208)" stroke="url(#pill2Rim)" stroke-width="2.4"/>
     </g>
 
-    <!-- PANE 3 (front Liquid Glass lens, optically refracting Pane 2 and the triple-overlap core) -->
-    <g filter="url(#glassShadow)">
-      <use href="#pane" transform="translate(218 218)" fill="url(#p3Fill)"/>
-      <use href="#pane" transform="translate(218 218)" fill="url(#p3Dome)"/>
-      <use href="#pane" transform="translate(218 218)" fill="url(#p3Caustic)"/>
-
-      <g clip-path="url(#frontClip)">
-        <!-- Snell refraction of Pane 2 displaced (+6, +6) inside Pane 3 -->
-        <g filter="url(#frostedRefract)">
-          <use href="#pane" transform="translate(168 168)" fill="#FFFFFF" fill-opacity="0.16"/>
-          <use href="#pane" transform="translate(168 168)" stroke="#EAF3FD" stroke-opacity="0.54" stroke-width="2.2"/>
-        </g>
-
-        <!-- Double-refracted central core where all 3 glass sessions intersect -->
-        <g clip-path="url(#midClip)">
-          <g filter="url(#deepRefract)">
-            <use href="#pane" transform="translate(117 117)" fill="url(#coreCrystal)"/>
-          </g>
-          <use href="#pane" transform="translate(116 116)" stroke="#FFFFFF" stroke-opacity="0.52" stroke-width="1.6"/>
-        </g>
+    <!-- Pill 3 (Front, refracting Pill 2) -->
+    <g filter="url(#pillShadow)">
+      <use href="#pillLayer" transform="translate(192 276)" fill="url(#pill3Fill)"/>
+      <g clip-path="url(#frontPillClip)" filter="url(#refract)">
+        <use href="#pillLayer" transform="translate(155 213)" fill="#FFFFFF" fill-opacity="0.24" stroke="#FFFFFF" stroke-opacity="0.62" stroke-width="2.4"/>
       </g>
-
-      <!-- Watch-crystal inner bevel & razor-sharp outer Liquid Glass specular rim -->
-      <use href="#paneInner" transform="translate(218 218)" stroke="url(#p3InnerBevel)" stroke-width="2.4"/>
-      <use href="#pane" transform="translate(218 218)" stroke="url(#p3Rim)" stroke-width="2.15"/>
+      <use href="#pillLayer" transform="translate(192 276)" stroke="url(#pill3Rim)" stroke-width="2.6"/>
     </g>
   </g>
 
-  <!-- Machined superellipse outer rim -->
-  <use href="#tile" stroke="url(#tileRim)" stroke-width="1.75"/>
+  <!-- Inner glass depth bevel + razor-sharp refractive rim -->
+  <use href="#orbInner" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="2"/>
+  <use href="#orb" stroke="url(#orbRim)" stroke-width="3"/>
 </svg>

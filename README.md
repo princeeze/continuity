@@ -1,7 +1,10 @@
 <div align="center">
-  <img src="./docs/logo.svg" width="96" height="96" alt="continuity icon" />
+  <img src="./docs/logo.svg" width="96" height="96" alt="continuity logo" />
   <h1>continuity</h1>
-  <p>Persistent, git-tracked project memory and session handoff across AI coding agents.</p>
+  <p><strong>Stop repeating yourself to your agents.</strong></p>
+  <p>
+    Continuity saves your current task and past decisions as plain Markdown files inside your repo, so every coding agent you use shares the exact same memory.
+  </p>
 
   <p>
     <a href="./CHANGELOG.md"><img src="https://img.shields.io/github/package-json/v/princeeze/continuity?label=skill%20version" alt="Skill Version" /></a>
@@ -12,8 +15,8 @@
 
   <p>
     <a href="https://continuity.peze.me">Website</a> ·
-    <a href="#install">Install</a> ·
-    <a href="#what-lives-in-your-repository">Files &amp; Budgets</a> ·
+    <a href="#how-to-start">How to Start</a> ·
+    <a href="#files-in-your-repo">Files</a> ·
     <a href="#versioning--upgrades">Versioning</a> ·
     <a href="./skills/continuity/references/protocol.md">Protocol Spec</a>
   </p>
@@ -21,156 +24,162 @@
 
 ---
 
-## The Problem
+## One shared memory across every agent you use
 
-Source code explains *what* exists. It does not explain *what you tried and rejected*, *which constraints must hold fixed*, or *how you expect work to be validated*.
+Start a feature in Claude Code, debug it in Cursor or Antigravity, finish it in Codex or OpenCode. They all read and update the same memory in your repo.
 
-Right now, AI coding tools store project context in private silos (`~/.claude`, IDE chat history, tool-specific memory). When you switch from Claude Code to Codex, Cursor, OpenCode, or Antigravity—or open a fresh session the next day—the new agent has no record of prior trade-offs or user corrections and repeats mistakes you already solved. Putting everything into one growing `AGENTS.md` fails too: unbounded instruction files bloat every prompt until models start ignoring rules.
-
-`continuity` solves both problems by storing project state inside your repository as a small set of plain Markdown files split into **bounded hot files** (read at session start, capped under 7,000 characters total) and **on-demand cold files** (read only when relevant).
+- **Memory lives in your repo, not in chat history.** When you correct your agent, reject an approach, or finish a task, it updates a short set of Markdown files right inside your repository. Because they live in Git alongside your code, you can read, edit, or review every change yourself.
+- **Every new chat reads those files first.** Open a fresh chat window or switch to another coding agent. It reads your active task, standing rules, and past corrections before writing a single line of code, so you pick up right where you left off.
 
 ---
 
-## Install
+## How to start
 
-Install globally using [`skills`](https://skills.sh) via `pnpm`:
+### 1. Install the skill
 
 ```bash
+# pnpm
 pnpm dlx skills add princeeze/continuity -g
+
+# npm
+npx skills add princeeze/continuity -g
+
+# yarn
+yarn dlx skills add princeeze/continuity -g
+
+# bun
+bunx skills add princeeze/continuity -g
 ```
 
-Or install into a single repository:
+*(Use `-p` instead of `-g` to install into a single repository.)*
 
-```bash
-pnpm dlx skills add princeeze/continuity -p
-```
+### 2. Initialize your repo
 
-Then open any repository in your preferred coding agent and prompt:
+Open any project and tell your agent:
 
 ```text
 Bootstrap continuity in this repo
 ```
 
-Bootstrapping inspects your existing docs and validation commands, creates (or cleanly merges) `AGENTS.md` plus a 1-line `CLAUDE.md` pointer (`@AGENTS.md`), initializes `project/`, and copies a standalone `project/PROTOCOL.md` into the repository so teammates and CI agents follow the exact same rules even without the skill installed globally.
+This creates (or merges into) `AGENTS.md`, adds a 1-line `CLAUDE.md` pointer (`@AGENTS.md`), and initializes `project/` with a standalone copy of `project/PROTOCOL.md`.
+
+### 3. Code as usual
+
+Your agent keeps the files up to date automatically as you work and before each chat ends.
 
 ---
 
-## What Lives in Your Repository
+## Files in your repo
 
-```text
-<your-repo>/
-├── AGENTS.md                   # Entrypoint: boot order, auto-capture triggers, stop handoff
-├── CLAUDE.md                   # 1-line "@AGENTS.md" pointer for Claude Code
-└── project/                    # Git-tracked (or gitignored) project record
-    ├── STATUS.md               # Hot (<= 2,000 chars): active task & Held fixed invariants
-    ├── PROTOCOL.md             # Version-stamped standalone operating protocol
-    ├── handoff/
-    │   └── SESSION.md          # Hot (<= 2,000 chars): rolling baton pass rewritten on stop
-    ├── lessons.md              # Hot (<= 3,000 chars): user corrections & failed approaches
-    ├── decisions/              # Cold: architectural choices, rejected options, revisit rules
-    ├── work/
-    │   ├── index.md            # Master task table
-    │   └── <ID>.md             # Cold: nested tasks with file/command-verified Definition of Done
-    ├── blockers/               # Cold: explicit human-dependency gates
-    └── evidence/               # Cold: validation logs, benchmarks, proof artifacts
-```
-
-### Hot vs. Cold Context Budgets
-
-| File / Directory | Tier | Budget | Update Rule |
-| :--- | :--- | :--- | :--- |
-| `project/STATUS.md` | **Hot** (always read) | `<= 2,000 chars` | Surgical patch; condense or move detail to `decisions/` when full |
-| `project/handoff/SESSION.md` | **Hot** (always read) | `<= 2,000 chars` | Wholesale rewrite before stopping any substantive turn |
-| `project/lessons.md` | **Hot** (always read) | `<= 3,000 chars` | Surgical patch; archive older resolved entries when full |
-| `project/decisions/*.md` | **Cold** (on demand) | Unbounded files | Never deleted; revised choices mark the old file `Superseded` |
-| `project/work/<ID>.md` | **Cold** (active task) | Scoped per task | Closed only when cited files exist and validation commands pass |
-| `project/blockers/<ID>.md` | **Cold** (when blocked) | Scoped per gate | Halts affected tasks cleanly when human input is required |
-
----
-
-## How a Session Runs
-
-```mermaid
-flowchart LR
-    A["1. Boot<br/>STATUS.md -> SESSION.md -> lessons.md"] --> B["2. Work<br/>work/ID.md"]
-    B --> C{"New Durable Context?"}
-    C -->|"Correction / Failed Attempt"| D["Patch lessons.md"]
-    C -->|"Architecture / Trade-off"| E["Write decisions/YYYY-MM-DD-slug.md"]
-    C -->|"Human Gate"| F["Write blockers/ID.md"]
-    B --> G["3. Stop<br/>Verify DoD -> Patch STATUS.md -> Rewrite SESSION.md"]
-```
-
-Four protocol rules prevent memory rot over long-lived projects:
-
-1. **Strict routing** — Standing constraints go in `STATUS.md` (`Held fixed`), preferences and failed attempts go in `lessons.md`, rationale goes in `decisions/`, reusable multi-step procedures go in Agent Skills, and facts already obvious from code or git are skipped.
-2. **Hard character caps** — If an edit pushes a hot file past its character ceiling, the agent condenses or archives stale entries in the same edit.
-3. **Surgical edits & non-destructive history** — Agents patch only the changed clause in `STATUS.md` and `lessons.md` rather than regenerating memory files from recall. Committed `decisions/` files and `Held fixed` constraints are never silently deleted.
-4. **Secret & prompt-injection hygiene** — Credentials, tokens, raw logs, and untrusted verbatim web/tool outputs are never written into memory files.
-
----
-
-## Versioning & Upgrades
-
-`continuity` uses semantic versioning managed natively with `pnpm` (`package.json`, `CHANGELOG.md`, and `.changeset/ledger.yaml`):
-
-- **MAJOR** — Breaking changes to the `project/` layout or task frontmatter requiring migration.
-- **MINOR** — Backward-compatible protocol improvements, templates, or sync rules.
-- **PATCH** — Clarifications and fixes.
-
-### Checking Which Version You Are Using
-
-1. **Installed skill version** — Recorded in [`skills/continuity/SKILL.md`](./skills/continuity/SKILL.md) under `metadata.version` (matching [`package.json`](./package.json) and [`CHANGELOG.md`](./CHANGELOG.md)). You can also pin a specific git tag on install:
-   ```bash
-   pnpm dlx skills add princeeze/continuity@v0.3.0 -g
-   ```
-2. **Bootstrapped repository version** — Every repository's `project/PROTOCOL.md` includes an explicit version stamp at the top of the file:
-   ```markdown
-   <!-- continuity-protocol-version: 0.3.0 -->
-   Protocol version: `0.3.0`
-   ```
-   Run `head -n 5 project/PROTOCOL.md` in any repo to check which protocol version it currently runs.
-
-### Upgrading an Existing Repository
-
-Pull the latest skill and ask any agent to sync the protocol:
-
-```bash
-pnpm dlx skills update
-```
-
-```text
-Upgrade continuity in this repo
-```
-
-The agent compares `project/PROTOCOL.md` against the installed skill's `metadata.version`, updates `project/PROTOCOL.md` and any missing templates, and leaves all live project state (`STATUS.md`, `SESSION.md`, `lessons.md`, `decisions/`, `work/`, `blockers/`, `evidence/`) untouched.
-
----
-
-## Agent Compatibility
-
-| Agent / Harness | Entrypoint Loaded | Shared State Directory |
+| File | What it stores | When read |
 | :--- | :--- | :--- |
-| **Claude Code** | `CLAUDE.md` (`@AGENTS.md`) + `SKILL.md` | `project/` |
-| **Codex** | `AGENTS.md` + `SKILL.md` | `project/` |
-| **Cursor** | `AGENTS.md` + `SKILL.md` | `project/` |
-| **OpenCode** | `AGENTS.md` + `SKILL.md` | `project/` |
-| **Antigravity** | `AGENTS.md` + `SKILL.md` | `project/` |
-| **T3 Code** | `AGENTS.md` across threads & worktrees | `project/` |
-| **Hermes** | `AGENTS.md` + `SKILL.md` | `project/` |
+| `AGENTS.md` | Boot order, auto-capture rules, and stop handoff | Every session |
+| `CLAUDE.md` | `@AGENTS.md` pointer for Claude Code | Every session |
+| `project/STATUS.md` | Active task and standing rules (`<= 2,000 chars`) | Every session |
+| `project/handoff/SESSION.md` | Exact next step for the next chat (`<= 2,000 chars`) | Every session |
+| `project/lessons.md` | Your corrections and failed approaches (`<= 3,000 chars`) | Every session |
+| `project/PROTOCOL.md` | Version-stamped standalone operating protocol | When managing tasks |
+| `project/decisions/` | Why one option was chosen over another | On demand |
+| `project/work/` | Task index (`index.md`) and task files (`<ID>.md`) | Active task |
+| `project/blockers/` | Human-input gates when external action is needed | When blocked |
+| `project/evidence/` | Validation outputs, logs, and benchmarks | On demand |
+
+Always-read files (`STATUS.md`, `SESSION.md`, `lessons.md`) stay capped under 7,000 characters combined so every session starts fast and stays focused.
 
 ---
 
-## Development & Release Flow
+## Works with
+
+<table>
+  <tr>
+    <td align="center" width="140">
+      <img src="./site/icons/claude-code.svg" width="28" height="28" alt="Claude Code" /><br />
+      <sub><b>Claude Code</b></sub>
+    </td>
+    <td align="center" width="140">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="./site/icons/codex-dark.svg" />
+        <img src="./site/icons/codex-light.svg" width="28" height="28" alt="Codex" />
+      </picture><br />
+      <sub><b>Codex</b></sub>
+    </td>
+    <td align="center" width="140">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="./site/icons/cursor-dark.svg" />
+        <img src="./site/icons/cursor-light.svg" width="28" height="28" alt="Cursor" />
+      </picture><br />
+      <sub><b>Cursor</b></sub>
+    </td>
+    <td align="center" width="140">
+      <img src="./site/icons/antigravity.svg" width="28" height="28" alt="Antigravity" /><br />
+      <sub><b>Antigravity</b></sub>
+    </td>
+    <td align="center" width="140">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="./site/icons/opencode-dark.svg" />
+        <img src="./site/icons/opencode-light.svg" width="28" height="28" alt="OpenCode" />
+      </picture><br />
+      <sub><b>OpenCode</b></sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="140">
+      <img src="./site/icons/gemini.svg" width="28" height="28" alt="Gemini CLI" /><br />
+      <sub><b>Gemini CLI</b></sub>
+    </td>
+    <td align="center" width="140">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="./site/icons/copilot-dark.svg" />
+        <img src="./site/icons/copilot-light.svg" width="28" height="28" alt="GitHub Copilot" />
+      </picture><br />
+      <sub><b>GitHub Copilot</b></sub>
+    </td>
+    <td align="center" width="140">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="./site/icons/windsurf-dark.svg" />
+        <img src="./site/icons/windsurf-light.svg" width="28" height="28" alt="Windsurf" />
+      </picture><br />
+      <sub><b>Windsurf</b></sub>
+    </td>
+    <td align="center" width="140">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="./site/icons/zed-dark.svg" />
+        <img src="./site/icons/zed-light.svg" width="28" height="28" alt="Zed" />
+      </picture><br />
+      <sub><b>Zed</b></sub>
+    </td>
+    <td align="center" width="140">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="./site/icons/kilocode-dark.svg" />
+        <img src="./site/icons/kilocode-light.svg" width="28" height="28" alt="Kilo Code" />
+      </picture><br />
+      <sub><b>Kilo Code</b></sub>
+    </td>
+  </tr>
+</table>
+
+Also works with T3 Code, Hermes, and any agent that reads `AGENTS.md` or [Agent Skills](https://agentskills.io).
+
+---
+
+## Versioning & upgrades
+
+`continuity` uses semantic versioning managed natively with `pnpm` ([`package.json`](./package.json), [`CHANGELOG.md`](./CHANGELOG.md), and [`.changeset/ledger.yaml`](./.changeset/ledger.yaml)).
+
+- **Installed skill version:** Check `metadata.version` in [`skills/continuity/SKILL.md`](./skills/continuity/SKILL.md), or pin a release tag on install (`pnpm dlx skills add princeeze/continuity@v0.3.0 -g`).
+- **Repo protocol version:** Every initialized repository records its version at the top of `project/PROTOCOL.md` (`Protocol version: 0.3.0`). Run `head -n 5 project/PROTOCOL.md` to check.
+- **Upgrade an existing repo:** Update the skill (`pnpm dlx skills update`) and tell your agent:
+  ```text
+  Upgrade continuity in this repo
+  ```
+  It updates `project/PROTOCOL.md` and adds any missing templates while leaving all your project files intact.
+
+---
+
+## Development
 
 ```bash
-# Validate version sync across package.json, SKILL.md, protocol.md, site, and template budgets
 pnpm validate
-
-# Record a change intent (patch | minor | major)
-pnpm change --bump minor --summary "Describe protocol or skill change" continuity
-
-# Apply version bump, update CHANGELOG.md, and sync SKILL.md / protocol.md / site headers
-pnpm version -r && pnpm run version
 ```
 
 ---
